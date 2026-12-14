@@ -5,111 +5,127 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Studio Andrea Martinez · Itupeva</title>
-<meta name="claude:search" content="Prévia de site para um salão de beleza de bairro, com cardápio de serviços, agenda de horários simulada, espaço de fotos, avaliações e contato. Visual de cardápio impresso: papel creme, tinta escura, títulos em serifa e detalhes em vinho, sem ilustrações. Página única de salão com agendamento online.">
-<meta name="description" content="Manicure, pedicure e cuidados de beleza com hora marcada no Jardim São Vicente, Itupeva.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EDE4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%235A1E2E'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="Prévia de site para um salão de beleza de bairro em Itupeva, com fotos reais dos trabalhos de unhas e cabelo, cardápio de serviços, agenda de horários simulada, galeria, avaliações e contato. Seções alternando ameixa escuro, creme e rosa claro, com destaque em rosa forte.">
+<meta name="description" content="Unhas, cabelo e cuidados de beleza com hora marcada no Jardim São Vicente, Itupeva.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232A1520'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23F3D3DB'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Direção: cardápio impresso de salão. Papel creme, tinta quase preta, um vinho só nos detalhes.
-   Cantos retos, linhas finas no lugar de cartões, serifa nos títulos e Manrope no resto.
-   Sem ilustração desenhada: onde vai foto, fica um espaço de foto honesto. */
+/* v3: fotos reais do estúdio e seções com fundos diferentes.
+   Ameixa escuro (topo, galeria, rodapé), creme (serviços, agenda), rosa claro (faixa, frase, avaliações).
+   Um rosa forte só nos botões e destaques. Sem ilustração desenhada. */
 :root{
-  --paper:#F2EDE4; --paper-2:#E9E2D6; --photo:#DDD3C4; --ink:#1E1A17; --muted:#6B6058;
-  --line:#D6CCBE; --wine:#5A1E2E; --wine-soft:#7A3446; --dark:#1E1A17; --on-dark:#EFE8DC; --on-dark-muted:#B6AB9C;
+  --cream:#F7F1EB; --blush:#F3D9DF; --blush-2:#EAC6CF; --plum:#2A1520; --plum-2:#3A2030;
+  --ink:#1F1418; --muted:#6E5A62; --line:#E2D3D2; --rose:#C23B6A; --rose-d:#A42E58;
+  --on-dark:#F6EAEE; --on-dark-muted:#C4A9B4; --line-dark:#4A2E3D;
   --ease:cubic-bezier(0.23,1,0.32,1);
   --serif:"Newsreader",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-0.015em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
 button{font:inherit;color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:50}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--cream);padding:8px 12px;z-index:50}
 .skip:focus{left:8px}
-:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 
-/* aviso de prévia */
-.note{background:var(--ink);color:var(--on-dark-muted);font-size:13px;line-height:20px;text-align:center;padding:8px 16px}
-.note b{color:var(--on-dark);font-weight:500}
+.note{background:var(--rose);color:#fff;font-size:13px;line-height:20px;text-align:center;padding:8px 16px}
+.note b{font-weight:600}
 
 /* topo */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
-.top.scrolled{border-bottom-color:var(--line)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--plum) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--on-dark);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.top.scrolled{border-bottom-color:var(--line-dark)}
 .top .wrap{display:flex;align-items:center;gap:32px;height:64px}
 .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
-.brand b{font:400 22px/1.1 var(--serif);letter-spacing:-0.01em}
-.brand small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.brand b{font:400 22px/1.1 var(--serif)}
+.brand small{font-size:12px;color:var(--on-dark-muted);letter-spacing:.04em}
 .top nav{display:flex;gap:24px;font-size:14px}
-.top nav a{text-decoration:none;color:var(--muted);transition:color .2s var(--ease)}
-@media (hover:hover){.top nav a:hover{color:var(--ink)}}
-@media (max-width:760px){.top nav{display:none}}
+.top nav a{text-decoration:none;color:var(--on-dark-muted);transition:color .2s var(--ease)}
+@media (hover:hover){.top nav a:hover{color:var(--on-dark)}}
+@media (max-width:820px){.top nav{display:none}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid var(--rose);background:var(--rose);color:#fff;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;border-radius:999px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(0.97)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
-@media (hover:hover){.btn:hover{background:var(--wine);border-color:var(--wine)}.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}}
+.btn.ghost{background:transparent;color:currentColor;border-color:color-mix(in srgb,currentColor 40%,transparent)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+@media (hover:hover){.btn:hover{background:var(--rose-d);border-color:var(--rose-d)}.btn.ghost:hover{background:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}}
 .btn svg{width:18px;height:18px}
+.on-light .btn.ghost{color:var(--ink)}
 
-/* hero */
-.hero{padding:64px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end}
-.kicker{font-size:14px;color:var(--muted);margin-bottom:24px}
-.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;max-width:680px}
-.hero h1 span{color:var(--wine)}
-.hero .lead{font-size:18px;line-height:28px;color:var(--muted);max-width:30em;margin:24px 0 32px}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
-.proof{display:flex;align-items:baseline;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.proof strong{font:400 30px/1 var(--serif);color:var(--ink)}
-@media (max-width:860px){.hero{padding:40px 0 64px}.hero .wrap{grid-template-columns:1fr;gap:40px}}
+/* hero escuro com foto grande */
+.hero{background:var(--plum);color:var(--on-dark);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.kicker{font-size:14px;color:var(--on-dark-muted);margin-bottom:20px}
+.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:1.02}
+.hero h1 span{color:#F2A7BE}
+.hero .lead{font-size:18px;line-height:28px;color:var(--on-dark-muted);max-width:30em;margin:24px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;align-items:baseline;gap:12px;margin-top:40px;padding:24px 0 56px;border-top:1px solid var(--line-dark);font-size:14px;color:var(--on-dark-muted)}
+.proof strong{font:400 34px/1 var(--serif);color:var(--on-dark)}
+.hero-pics{position:relative;align-self:end;height:100%;min-height:560px}
+.hero-pics .main{position:absolute;right:0;bottom:0;width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 0 0}
+.hero-pics .side{position:absolute;left:0;top:48px;width:38%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--plum);box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  .hero{padding-top:40px}.hero .wrap{grid-template-columns:1fr;gap:8px}
+  .proof{padding-bottom:32px}
+  .hero-pics{min-height:0;height:auto;aspect-ratio:1/1;margin:0 -24px}
+  .hero-pics .main{width:74%;right:24px}.hero-pics .side{left:24px;top:16px}
+}
 
-/* espaços de foto */
-.photo{position:relative;background:var(--photo);display:flex;align-items:flex-end;overflow:hidden}
-.photo::before{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-.photo span{position:relative;margin:24px;font-size:13px;line-height:20px;color:var(--muted);max-width:22em}
-.photo span b{display:block;color:var(--ink);font-weight:500}
-.hero .photo{aspect-ratio:4/5}
-@media (max-width:860px){.hero .photo{aspect-ratio:4/3}}
-
-/* faixa de fatos */
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* faixa rosa */
+.facts{background:var(--blush)}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.facts div{padding:24px 24px 24px 0}
-.facts div+div{border-left:1px solid var(--line);padding-left:24px}
+.facts div{padding:28px 24px 28px 0}
+.facts div+div{border-left:1px solid var(--blush-2);padding-left:24px}
 .facts b{display:block;font:400 24px/32px var(--serif)}
 .facts span{font-size:14px;color:var(--muted)}
-@media (max-width:700px){.facts .wrap{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media (max-width:700px){.facts .wrap{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--blush-2);padding-left:0}}
 
-section{padding:96px 0}
-@media (max-width:700px){section{padding:64px 0}}
+section{padding:104px 0}
+@media (max-width:700px){section{padding:72px 0}}
 .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:48px}
-.head h2{font-size:clamp(34px,4.4vw,48px);line-height:1.05}
+.head h2{font-size:clamp(36px,4.6vw,52px);line-height:1.05}
 .head p{color:var(--muted);max-width:28em;justify-self:end}
 @media (max-width:760px){.head{grid-template-columns:1fr;gap:16px}.head p{justify-self:start}}
 
-/* cardápio de serviços */
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.item{padding:24px 0;border-top:1px solid var(--line)}
+/* serviços com foto ao lado */
+.svc{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.svc figure{margin:0;position:sticky;top:96px}
+.svc figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px}
+.svc figcaption{font-size:13px;color:var(--muted);margin-top:12px}
+@media (max-width:860px){.svc{grid-template-columns:1fr;gap:40px}.svc figure{position:static}.svc figure img{aspect-ratio:4/3}}
+.item{padding:22px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
 .item .row{display:flex;align-items:baseline;gap:12px}
-.item h3{font-size:24px;line-height:32px}
-.item .dots{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-6px)}
-.item .price{font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item h3{font-size:26px;line-height:32px}
+.item .dots{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--ink) 30%,transparent);transform:translateY(-6px)}
+.item .price{font-size:15px;color:var(--muted);white-space:nowrap}
 .item p{font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
-.ex{font-size:12px;line-height:16px;color:var(--wine-soft);margin-left:8px;white-space:nowrap}
-@media (max-width:760px){.menu{grid-template-columns:1fr}}
-.menu-note{margin-top:32px;font-size:14px;color:var(--muted);max-width:44em}
+.ex{font-size:12px;line-height:16px;color:var(--rose);margin-left:8px;white-space:nowrap}
+.menu-note{margin-top:24px;font-size:14px;color:var(--muted)}
 
 /* frase grande */
-.say{background:var(--paper-2)}
-.say p{font:400 clamp(32px,4.6vw,56px)/1.12 var(--serif);letter-spacing:-0.02em;max-width:900px}
-.say .w{color:color-mix(in srgb,var(--ink) 28%,var(--paper-2));transition:color .7s var(--ease)}
-.say .w.on{color:var(--ink)}
-.say .w.on.acc{color:var(--wine)}
+.say{background:var(--blush)}
+.say p{font:400 clamp(32px,4.8vw,60px)/1.12 var(--serif);letter-spacing:-0.02em;max-width:920px}
+.say .w{color:color-mix(in srgb,var(--plum) 22%,var(--blush));transition:color .7s var(--ease)}
+.say .w.on{color:var(--plum)}
+.say .w.on.acc{color:var(--rose)}
+
+/* galeria escura */
+.gal-s{background:var(--plum);color:var(--on-dark)}
+.gal-s .head p{color:var(--on-dark-muted)}
+.gal{columns:3;column-gap:16px}
+.gal figure{margin:0 0 16px;break-inside:avoid;overflow:hidden;border-radius:16px;background:var(--plum-2)}
+.gal img{width:100%;transition:transform .6s var(--ease)}
+@media (hover:hover){.gal figure:hover img{transform:scale(1.03)}}
+@media (max-width:860px){.gal{columns:2;column-gap:12px}.gal figure{margin-bottom:12px}}
+.gal-note{margin-top:24px;font-size:13px;color:var(--on-dark-muted)}
 
 /* agenda */
 .book{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:start}
@@ -117,61 +133,52 @@ section{padding:96px 0}
 .step{padding:24px 0;border-top:1px solid var(--line)}
 .step:first-child{border-top:0;padding-top:0}
 .step h3{font:500 15px/24px var(--sans);display:flex;gap:12px;margin-bottom:16px}
-.step h3 i{font-style:normal;color:var(--wine);font-variant-numeric:tabular-nums}
+.step h3 i{font-style:normal;color:var(--rose)}
 .svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (max-width:560px){.svcs{grid-template-columns:1fr}}
-.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
 .opt small{color:var(--muted);font-size:13px;white-space:nowrap}
 .opt:active{transform:scale(0.98)}
-@media (hover:hover){.opt:hover{border-color:var(--ink)}}
-.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media (hover:hover){.opt:hover{border-color:var(--rose)}}
+.opt[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:var(--on-dark)}
 .opt[aria-pressed=true] small{color:var(--on-dark-muted)}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.day{flex:0 0 auto;width:72px;min-height:72px;flex-direction:column;justify-content:center;gap:0;text-align:center;padding:8px}
+.day{flex:0 0 auto;width:72px;min-height:76px;flex-direction:column;justify-content:center;gap:0;text-align:center;padding:8px}
 .day b{font:400 26px/1 var(--serif)}
 .day small{font-size:12px}
 .hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:560px){.hours{grid-template-columns:repeat(3,1fr)}}
 .hr{justify-content:center;min-height:48px;font-variant-numeric:tabular-nums}
-.opt:disabled{color:color-mix(in srgb,var(--ink) 30%,transparent);border-style:dashed;cursor:not-allowed}
+.opt:disabled{background:transparent;color:color-mix(in srgb,var(--ink) 30%,transparent);border-style:dashed;cursor:not-allowed}
 .opt:disabled:active{transform:none}
 .empty{font-size:15px;color:var(--muted);padding:12px 0}
-.summary{position:sticky;top:88px;background:var(--paper-2);padding:32px}
+.summary{position:sticky;top:96px;background:var(--plum);color:var(--on-dark);padding:32px;border-radius:24px}
 .summary h3{font-size:30px;line-height:36px;margin-bottom:24px}
 .summary dl{margin:0 0 24px;display:grid;gap:12px}
-.summary dl div{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.summary dt{color:var(--muted);font-size:14px}
+.summary dl div{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line-dark)}
+.summary dt{color:var(--on-dark-muted);font-size:14px}
 .summary dd{margin:0;font-weight:500;text-align:right}
 .summary .btn{width:100%}
 .msg{margin-top:16px;font-size:14px;line-height:20px;min-height:20px}
-.msg.err{color:var(--wine)}
-.fine{margin-top:16px;font-size:13px;line-height:20px;color:var(--muted)}
-
-/* espaço */
-.gal{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr 1fr;gap:16px;height:min(640px,80vw)}
-.gal .photo:first-child{grid-row:1/3}
-@media (max-width:700px){.gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.gal .photo{aspect-ratio:4/3}.gal .photo:first-child{grid-row:auto}}
+.msg.err{color:#F2A7BE}
+.fine{margin-top:16px;font-size:13px;line-height:20px;color:var(--on-dark-muted)}
 
 /* avaliações */
+.rev-s{background:var(--blush)}
 .rev{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px}
 @media (max-width:760px){.rev{grid-template-columns:1fr;gap:32px}}
-.score b{display:block;font:400 clamp(80px,12vw,128px)/1 var(--serif);letter-spacing:-0.03em}
+.score b{display:block;font:400 clamp(88px,13vw,140px)/1 var(--serif);letter-spacing:-0.03em;color:var(--rose)}
 .score p{color:var(--muted);font-size:15px;margin-top:12px}
-.quotes{display:grid;gap:0}
-.quote{padding:24px 0;border-top:1px solid var(--line)}
-.quote:last-child{border-bottom:1px solid var(--line)}
+.quote{padding:24px;background:color-mix(in srgb,#fff 55%,var(--blush));border-radius:18px;margin-bottom:12px}
 .quote p{font:400 22px/32px var(--serif);color:color-mix(in srgb,var(--ink) 45%,transparent)}
 .quote small{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 
 /* rodapé */
-footer{background:var(--dark);color:var(--on-dark);padding:96px 0 40px}
-footer h2{font-size:clamp(36px,5vw,56px);line-height:1.05;max-width:680px}
+footer{background:var(--plum);color:var(--on-dark);padding:104px 0 40px}
+footer h2{font-size:clamp(38px,5.2vw,60px);line-height:1.05;max-width:700px}
 footer .cta{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 80px}
-footer .btn{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}
-footer .btn.ghost{background:transparent;color:var(--on-dark);border-color:color-mix(in srgb,var(--on-dark) 40%,transparent)}
-@media (hover:hover){footer .btn:hover{background:#fff;border-color:#fff}footer .btn.ghost:hover{background:var(--on-dark);color:var(--dark)}}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:1px solid #3a342e}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:1px solid var(--line-dark)}
 .cols h3{font:500 13px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--on-dark-muted);margin-bottom:12px}
 .cols p{font-size:15px;line-height:24px}
 .cols a{color:var(--on-dark);text-underline-offset:3px}
@@ -179,73 +186,95 @@ footer .btn.ghost{background:transparent;color:var(--on-dark);border-color:color
 @media (max-width:760px){.cols{grid-template-columns:1fr}}
 .credit{margin-top:64px;font-size:13px;color:var(--on-dark-muted)}
 
-/* barra fixa no celular */
 .mbar{display:none}
 @media (max-width:760px){
   .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:8px;transform:translateY(140%);transition:transform .5s var(--ease)}
   .mbar.show{transform:none}
-  .mbar .btn{flex:1;box-shadow:0 8px 24px -8px rgba(30,26,23,.45)}
-  .mbar .btn.ghost{flex:0 0 56px;padding:0;background:var(--paper)}
-  body{padding-bottom:16px}
+  .mbar .btn{flex:1;box-shadow:0 8px 24px -8px rgba(42,21,32,.55)}
+  .mbar .btn.ghost{flex:0 0 56px;padding:0;background:var(--plum);color:var(--on-dark);border-color:var(--plum)}
 }
 
-/* entrada ao rolar */
 .rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.say .w{transition:none}.mbar{transition:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.say .w{transition:none}.mbar{transition:none}.gal img{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="note"><b>Prévia</b> feita para o Studio Andrea Martinez. Fotos, preços e alguns serviços ainda serão confirmados com a Andrea.</div>
+<div class="note"><b>Prévia</b> feita para o Studio Andrea Martinez. As fotos são as que o estúdio publicou no Google. Preços e alguns serviços ainda serão confirmados com a Andrea.</div>
 
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#conteudo"><b>Andrea Martinez</b><small>Studio de beleza · Itupeva</small></a>
-    <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#agenda">Agenda</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+    <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#agenda">Agenda</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
     <a class="btn sm" href="#agenda">Agendar</a>
   </div>
 </header>
 
 <main id="conteudo">
-<section class="hero" aria-labelledby="t1">
+<section class="hero" aria-labelledby="t1" style="padding-bottom:0">
   <div class="wrap">
     <div class="rv">
       <p class="kicker">Jardim São Vicente, Itupeva</p>
-      <h1 id="t1">Unhas e cuidados com <span>hora marcada</span>, perto de casa</h1>
+      <h1 id="t1">Unhas e cabelo com <span>hora marcada</span>, perto de casa</h1>
       <p class="lead">Escolha o serviço, o dia e o horário que ficam bons pra você. A Andrea recebe o pedido e confirma com você.</p>
       <div class="acts">
         <a class="btn" href="#agenda">Ver horários livres</a>
-        <a class="btn ghost" href="https://wa.me/5511999447013">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/></svg>
-          WhatsApp
-        </a>
+        <a class="btn ghost" href="https://wa.me/5511999447013"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/></svg><span>WhatsApp</span></a>
       </div>
       <div class="proof"><strong>4,9</strong><span>de 5 no Google, com 148 avaliações</span></div>
     </div>
-    <div class="photo rv" role="img" aria-label="Espaço reservado para foto do salão"><span><b>Foto principal</b>A Andrea atendendo ou o salão por dentro, com luz natural.</span></div>
+    <div class="hero-pics rv">
+      <!-- Foto: ficha do Google Maps do STUDIO ANDREA MARTINEZ (Itupeva), publicada pelo próprio estúdio, nov 2022 -->
+      <img class="main" src="img/unhas-pretas-brilho.jpg" width="702" height="824" alt="Unhas pretas com brilho e pedrarias feitas no estúdio" fetchpriority="high">
+      <!-- Foto: ficha do Google Maps do STUDIO ANDREA MARTINEZ, publicada pela dona (andrea martinez), jun 2024 -->
+      <img class="side" src="img/unhas-azul.jpg" width="889" height="890" alt="Unhas azuis com uma unha de oncinha e outra com glitter">
+    </div>
   </div>
 </section>
 
 <div class="facts" aria-label="Resumo">
   <div class="wrap">
     <div><b>Desde 2011</b><span>atendendo em Itupeva</span></div>
-    <div><b>Terça a sábado</b><span>das 9h às 18h, a confirmar</span></div>
+    <div><b>Terça a sábado</b><span>a partir das 9h, a confirmar</span></div>
     <div><b>R. Antonio Polli, 384</b><span>Jardim São Vicente</span></div>
   </div>
 </div>
 
-<section id="servicos" aria-labelledby="t2">
+<section id="servicos" class="on-light" aria-labelledby="t2">
   <div class="wrap">
-    <div class="head rv"><h2 id="t2">Serviços</h2><p>Manicure e pedicure estão no cadastro público do salão. Os outros são sugestões para a Andrea trocar pelos que ela faz.</p></div>
-    <div class="menu rv" id="menu"></div>
-    <p class="menu-note rv">Os preços entram aqui quando a Andrea passar a tabela dela.</p>
+    <div class="head rv"><h2 id="t2">Serviços</h2><p>Manicure e pedicure estão no cadastro público do salão. Os outros aparecem nas fotos e avaliações e a Andrea confirma.</p></div>
+    <div class="svc">
+      <figure class="rv">
+        <!-- Foto: ficha do Google Maps do STUDIO ANDREA MARTINEZ, publicada pelo próprio estúdio, nov 2022 -->
+        <img src="img/unhas-coloridas.jpg" width="529" height="725" alt="Unhas amendoadas em verde água, rosa e azul" loading="lazy">
+        <figcaption>Trabalho do estúdio</figcaption>
+      </figure>
+      <div class="rv">
+        <div id="menu"></div>
+        <p class="menu-note">Os preços entram aqui quando a Andrea passar a tabela dela.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="say" aria-label="Como funciona">
+  <div class="wrap"><p id="say">Você escolhe o horário pelo celular a qualquer momento. Nós recebemos o pedido e só confirmamos.</p></div>
+</section>
+
+<section id="trabalhos" class="gal-s" aria-labelledby="t5">
   <div class="wrap">
-    <p id="say">Você escolhe o horário pelo celular, a qualquer hora do dia. A Andrea recebe o pedido e só confirma.</p>
+    <div class="head rv"><h2 id="t5">Trabalhos da Andrea</h2><p>Fotos publicadas pelo estúdio. No site de verdade, a Andrea escolhe as que mais gosta.</p></div>
+    <div class="gal rv">
+      <!-- Todas as fotos abaixo: ficha do Google Maps do STUDIO ANDREA MARTINEZ (R. Antonio Polli, 384, Itupeva), publicadas pela dona ou pelo perfil do estúdio -->
+      <!-- unhas-pe-branco: dona, jun 2024 --><figure><img src="img/unhas-pe-branco.jpg" width="822" height="880" alt="Pedicure com esmalte branco" loading="lazy"></figure>
+      <!-- cabelo-mechas: quadro de um vídeo da dona, jul 2023 --><figure><img src="img/cabelo-mechas.jpg" width="552" height="628" alt="Cabelo longo com mechas loiras e ondas" loading="lazy"></figure>
+      <!-- unhas-francesinha: perfil do estúdio, nov 2022 --><figure><img src="img/unhas-francesinha.jpg" width="765" height="741" alt="Francesinha em unhas rosadas" loading="lazy"></figure>
+      <!-- unhas-roxo-brilho: dona, jun 2024 --><figure><img src="img/unhas-roxo-brilho.jpg" width="424" height="507" alt="Unhas roxas com uma unha de glitter" loading="lazy"></figure>
+      <!-- unhas-azul: dona, jun 2024 --><figure><img src="img/unhas-azul.jpg" width="889" height="890" alt="Unhas azuis decoradas" loading="lazy"></figure>
+      <!-- unhas-pretas-brilho: perfil do estúdio, nov 2022 --><figure><img src="img/unhas-pretas-brilho.jpg" width="702" height="824" alt="Unhas pretas com brilho e pedrarias" loading="lazy"></figure>
+    </div>
+    
   </div>
 </section>
 
@@ -269,21 +298,10 @@ footer .btn.ghost{background:transparent;color:var(--on-dark);border-color:color
   </div>
 </section>
 
-<section aria-labelledby="t5" style="padding-top:0">
-  <div class="wrap">
-    <div class="head rv"><h2 id="t5">O espaço</h2><p>Três fotos bastam para a cliente reconhecer a fachada e se sentir em casa antes de chegar.</p></div>
-    <div class="gal rv">
-      <div class="photo" role="img" aria-label="Espaço reservado para foto"><span><b>Salão por dentro</b>Cadeira de atendimento e bancada.</span></div>
-      <div class="photo" role="img" aria-label="Espaço reservado para foto"><span><b>Trabalho feito</b>Unhas prontas, foto de perto.</span></div>
-      <div class="photo" role="img" aria-label="Espaço reservado para foto"><span><b>Fachada</b>Para achar fácil na rua.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="avaliacoes" aria-labelledby="t6" style="background:var(--paper-2)">
+<section id="avaliacoes" class="rev-s" aria-labelledby="t6">
   <div class="wrap rev">
-    <div class="score rv"><h2 id="t6" style="font-size:30px;line-height:36px;margin-bottom:24px">Quem já foi</h2><b>4,9</b><p>de 5 no Google, com 148 avaliações. Número visto em 7 de dezembro.</p></div>
-    <div class="quotes rv">
+    <div class="score rv"><h2 id="t6" style="font-size:32px;line-height:38px;margin-bottom:24px">Quem já foi</h2><b>4,9</b><p>de 5 no Google, com 148 avaliações. Número visto em 14 de dezembro.</p></div>
+    <div class="rv">
       <div class="quote"><p>Aqui entra uma avaliação real do Google, copiada com autorização da cliente.</p><small>Nome da cliente</small></div>
       <div class="quote"><p>Segunda avaliação real.</p><small>Nome da cliente</small></div>
       <div class="quote"><p>Terceira avaliação real.</p><small>Nome da cliente</small></div>
@@ -295,24 +313,23 @@ footer .btn.ghost{background:transparent;color:var(--on-dark);border-color:color
 <footer id="contato">
   <div class="wrap">
     <h2 class="rv">Seu próximo horário está a dois toques daqui</h2>
-    <div class="cta rv"><a class="btn" href="#agenda">Agendar horário</a><a class="btn ghost" href="https://wa.me/5511999447013">Chamar no WhatsApp</a></div>
+    <div class="cta rv"><a class="btn" href="#agenda">Agendar horário</a><a class="btn ghost" href="https://wa.me/5511999447013"><span>Chamar no WhatsApp</span></a></div>
     <div class="cols">
       <div><h3>Endereço</h3><p>R. Antonio Polli, 384<br>Jardim São Vicente, Itupeva, SP</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=R.+Antonio+Polli+384+Itupeva+SP">Abrir no mapa</a></p></div>
-      <div><h3>Horário</h3><p>Terça a sábado, das 9h às 18h<br>Domingo e segunda, fechado</p><p class="pend" style="margin-top:8px">A confirmar com a Andrea</p></div>
-      <div><h3>Contato</h3><p>WhatsApp <a href="https://wa.me/5511999447013">(11) 99944-7013</a><br>Instagram <a href="https://www.instagram.com/andreamartinezbeauty/">@andreamartinezbeauty</a></p></div>
+      <div><h3>Horário</h3><p>Terça a sábado, das 9h às 18h<br>Domingo e segunda, fechado</p></div>
+      <div><h3>Contato</h3><p>WhatsApp <a href="https://wa.me/5511999447013">(11) 99944-7013</a></p></div>
     </div>
     <p class="credit">Prévia feita por Fabricio Zanutti, site e agenda online para pequenos negócios de Itupeva.</p>
   </div>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn" href="#agenda">Agendar horário</a><a class="btn ghost" href="https://wa.me/5511999447013" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/></svg></a></div>
-
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
 // [nome, descrição, minutos, confirmado no cadastro público]
-const S=[["Manicure","Cutilagem e esmaltação das mãos",45,1],["Pedicure","Cutilagem e esmaltação dos pés",60,1],["Mão e pé","Os dois no mesmo horário",100,0],["Esmaltação em gel","Dura mais entre uma visita e outra",90,0],["Sobrancelha","Desenho com pinça ou linha",40,0],["Escova","Lavagem e escova",50,0]];
-$('menu').innerHTML=S.map(s=>`<div class="item"><div class="row"><h3>${s[0]}</h3>${s[3]?'':'<span class="ex">sugestão</span>'}<span class="dots"></span><span class="price">R$ a definir</span></div><p>${s[1]} · ${s[2]} min</p></div>`).join('');
+const S=[["Manicure","Cutilagem e esmaltação das mãos",45,1],["Pedicure","Cutilagem e esmaltação dos pés",60,1],["Unhas decoradas","Glitter, pedrarias e desenhos",90,0],["Francesinha","Clássica, nas mãos ou nos pés",60,0],["Mechas","Luzes e iluminado no cabelo",180,0],["Escova progressiva","Alisamento com escova",150,0]];
+$('menu').innerHTML=S.map(s=>`<div class="item"><div class="row"><h3>${s[0]}</h3>${s[3]?'':'<span class="ex">a confirmar</span>'}<span class="dots"></span><span class="price">R$ a definir</span></div><p>${s[1]} · ${s[2]} min</p></div>`).join('');
 
 const st={s:null,d:null,h:null};
 const wd=['dom','seg','ter','qua','qui','sex','sáb'],wdl=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],mo=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -353,7 +370,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 
 // frase grande: palavra por palavra
-const say=$('say'),acc=['celular,','confirma.'];
+const say=$('say'),acc=['celular','confirmamos.'];
 say.setAttribute('aria-label',say.textContent);
 say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w${acc.includes(w)?' acc':''}" aria-hidden="true">${w}</span>`).join(' ');
 const words=[...say.querySelectorAll('.w')];
